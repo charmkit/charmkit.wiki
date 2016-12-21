@@ -10,7 +10,7 @@ Several "helpers" are then exposed at the class level such as *depends_on* and i
 
 ```ruby
 class Nginx < Scroll
-  depends_on "nginx-full" # This would immediately apt-get install this package
+  depends_on "nginx-full" # This would immediately apt-get install this package if being called from an Install hook
 
   def add_host(server_name, application_type, template = 'vhost.conf')
     if application_type == :php
