@@ -6,11 +6,35 @@ A brief outline of what a Scroll provides. First off, the `Scroll` is a class th
 class Nginx < Scroll; end
 ```
 
-Several "helpers" are then exposed at the class level:
+Several "helpers" are then exposed at the class level such as *depends_on* and inline templating:
 
 ```ruby
 class Nginx < Scroll
   depends_on "nginx-full" # This would immediately apt-get install this package
 
-  def add_host(
+  def add_host(server_name, application_type, template = 'vhost.conf')
+    if application_type == :php
+      # do some templating magic to setup php and add a vhost for that
+    end
+  end
+end
+
+__END__
+
+@@ vhost.conf
+
+server {
+  host
+}
+```
+
+In the actual hooks of the charm we can then load those scrolls:
+
+```ruby
+
+class Install < Hook
+  scroll :nginx, method: nginx
+
+  nginx.add_host('www.example.com', application_type: :php)
+
 end
