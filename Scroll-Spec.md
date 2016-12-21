@@ -15,6 +15,7 @@ class Nginx < Scroll
   def add_host(server_name, application_type, template = 'vhost.conf')
     if application_type == :php
       # do some templating magic to setup php and add a vhost for that
+      inline_template template, "/etc/nginx/sites-enabled/#{server_name}"
     end
   end
 end
