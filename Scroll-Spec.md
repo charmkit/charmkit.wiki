@@ -33,12 +33,12 @@ In the actual hooks of the charm we can then load those scrolls:
 
 ```ruby
 
-class Install < Hook
-  scroll :nginx, method: nginx, alias: webserver
+class Install < Charmkit
+  use :nginx
 
-  nginx.add_host('www.example.com', application_type: :php)
-  puts webserver.version
-
-  run 'ls -l /etc/nginx/sites-enabled/'
+  def summon
+    Nginx.add_host('www.example.com', application_type: :php)
+    test '-f /etc/nginx/sites-enabled/vhost.conf'
+  end
 
 end
